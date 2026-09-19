@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anita Tiara Sani — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --dark: #0f1b2d;
+      --dark-light: #1a2a44;
+      --accent: #d4a856;
+      --accent-light: #e8c96a;
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #666666;
+      --border: #e5e0d8;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,.08);
+    }
+    .dark {
+      --bg: #0b1320;
+      --card: #162033;
+      --text: #eaeaea;
+      --muted: #8892a4;
+      --border: #23304a;
+      --shadow: 0 1px 3px rgba(0,0,0,.3);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .3s, color .3s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-light); }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: var(--shadow);
+      transition: all .3s;
+    }
+    .theme-toggle:hover { box-shadow: var(--shadow-lg); transform: scale(1.1); }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 300px;
+      background: linear-gradient(135deg, var(--dark), var(--dark-light));
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      color: #fff;
+    }
+    .hero-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--dark);
+      border: 4px solid rgba(255,255,255,.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+    }
+    .hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 8px; }
+    .hero .title { font-size: 20px; color: var(--accent-light); font-weight: 500; margin-bottom: 24px; }
+    .hero .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .hero .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+    }
+    .hero .contact-item i { color: var(--accent); }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: all .3s;
+    }
+    .btn-primary { background: var(--accent); color: var(--dark); }
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,.3);
+      color: #fff;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    /* Sections */
+    section { padding: 70px 0; }
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      text-align: center;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all .3s;
+      margin-bottom: 20px;
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 0; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 30px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: var(--border);
+    }
+    @media(max-width: 768px) {
+      .timeline::before { left: 20px; }
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 24px;
+    }
+    @media(max-width: 768px) {
+      .timeline-item { padding-left: 48px; }
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border: 3px solid var(--bg);
+    }
+    @media(max-width: 768px) {
+      .timeline-item::before { left: 8px; width: 20px; height: 20px; }
+    }
+    .timeline-role {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .timeline-company {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .timeline-period {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .timeline ul { list-style: none; }
+    .timeline ul li {
+      font-size: 14px;
+      padding: 4px 0 4px 16px;
+      position: relative;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .timeline ul li::before {
+      content: '\2022';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Skills */
+    .skills-section { display: grid; gap: 24px; }
+    .skill-category {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .skill-category h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all .3s;
+    }
+    .skill-tag.core {
+      background: var(--accent);
+      color: var(--dark);
+      border-color: var(--accent);
+    }
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    /* Certificate */
+    .cert-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: all .3s;
+    }
+    .cert-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+    .cert-card .cert-icon {
+      font-size: 32px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .cert-card .cert-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .cert-card .cert-org {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .cert-card .cert-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .contact-method {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .contact-method i {
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .contact-method h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .contact-method p { font-size: 13px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    /* Fade in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media(max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .hero .contact-grid { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <!-- Hero -->
+  <header class="hero fade-in">
+    <div class="hero-content">
+      <div class="hero-avatar">A</div>
+      <h1>Anita Tiara Sani</h1>
+      <p class="title">Administrative Staff | Data Entry Specialist | Process Improvement</p>
+      <div class="hero-contact-grid">
+        <div class="contact-grid">
+          <div class="contact-item"><i class="fas fa-phone"></i> 0856-6932-3610</div>
+          <div class="contact-item"><i class="fas fa-envelope"></i> Anitatiara25@gmail.com</div>
+          <div class="contact-item"><i class="fab fa-linkedin"></i> linkedin.com/in/anita-tiara-sani</div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Babelan, Bekasi</div>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-download"></i> Download CV</button>
+        <a href="mailto:Anitatiara25@gmail.com" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Summary -->
+    <section class="fade-in">
+      <h2 class="section-title">Professional Summary</h2>
+      <div class="card" style="max-width: 760px; margin: 0 auto;">
+        <p style="font-size: 15px; text-align: center; color: var(--muted); line-height: 1.8;">
+          Administrative professional with 2 years in manufacturing: document control,
+          high-volume data entry (1000+ items/day), advanced Excel reporting
+          (VLOOKUP, Pivot Table, IF), and vendor coordination via MS Outlook.
+          Currently pursuing Business Administration at Universitas Terbuka.
+          Detail-oriented, organized, and efficient.
+        </p>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="fade-in">
+      <h2 class="section-title">Work Experience</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-role">Procurement Coordinator</div>
+          <div class="timeline-company">PT Nikomas Gemilang &mdash; Serang</div>
+          <div class="timeline-period">January 2026 &ndash; February 2026</div>
+          <ul>
+            <li>Recorded and documented 10&ndash;25 raw material deliveries per week from suppliers to support smooth production.</li>
+            <li>Coordinated administratively with up to 5 vendors and internal teams for raw material shortages.</li>
+            <li>Prepared reports on rejected production materials as part of quality control documentation.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-role">Warehouse Data Specialist</div>
+          <div class="timeline-company">PT Nikomas Gemilang &mdash; Serang</div>
+          <div class="timeline-period">October 2025 &ndash; January 2026</div>
+          <ul>
+            <li>Prepared daily and monthly inventory reports using VLOOKUP, Pivot Table, and IF functions in Excel.</li>
+            <li>Managed daily data entry for 1000+ incoming/outgoing items with high accuracy.</li>
+            <li>Processed, issued, and filed operational documents (document control) using MS Word.</li>
+            <li>Coordinated logistics flow with vendors via MS Outlook in a responsive manner.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-role">Packing Supervisor</div>
+          <div class="timeline-company">PT Nikomas Gemilang &mdash; Serang</div>
+          <div class="timeline-period">June 2025 &ndash; October 2025</div>
+          <ul>
+            <li>Recorded and verified packing of 1000+ pairs of shoe outsoles per shift per production order.</li>
+            <li>Printed, applied, and documented production barcodes for traceability and data accuracy.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-role">Production Operator</div>
+          <div class="timeline-company">PT Nikomas Gemilang &mdash; Serang</div>
+          <div class="timeline-period">February 2024 &ndash; June 2025</div>
+          <ul>
+            <li>Prepared and verified daily production reports using Microsoft Excel.</li>
+            <li>Documented work instructions (WI) and quality inspection results as daily operational records.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="fade-in">
+      <h2 class="section-title">Skills &amp; Expertise</h2>
+      <div class="skills-section">
+
+        <div class="skill-category">
+          <h3>Administration &amp; Office Management</h3>
+          <div class="skill-list">
+            <span class="skill-tag core">High-Volume Data Entry</span>
+            <span class="skill-tag core">Document Control &amp; Filing</span>
+            <span class="skill-tag core">Inventory Reporting</span>
+            <span class="skill-tag">Vendor Coordination</span>
+            <span class="skill-tag">Purchase Order Management</span>
+            <span class="skill-tag">Operational Document Management</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>Technical &amp; Software</h3>
+          <div class="skill-list">
+            <span class="skill-tag core">Advanced Excel</span>
+            <span class="skill-tag core">VLOOKUP</span>
+            <span class="skill-tag core">Pivot Table</span>
+            <span class="skill-tag">MS Word</span>
+            <span class="skill-tag">MS PowerPoint</span>
+            <span class="skill-tag">MS Outlook</span>
+            <span class="skill-tag">Google Workspace</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>Languages</h3>
+          <div class="skill-list">
+            <span class="skill-tag">English (Intermediate &mdash; Reading)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education & Certificates -->
+    <section class="fade-in">
+      <h2 class="section-title">Education &amp; Certificates</h2>
+      <div class="grid-2">
+
+        <div>
+          <div class="card">
+            <div class="card-title">Business Administration <span class="cert-date">(In Progress)</span></div>
+            <div class="card-subtitle" style="color: var(--muted);">Universitas Terbuka Serang (Open University)</div>
+            <div class="card-date" style="color: var(--muted); font-size: 12px;">Jul 2024 &ndash; Present</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Social Sciences</div>
+            <div class="card-subtitle" style="color: var(--muted);">SMA Negeri 2 Pringsewu</div>
+            <div class="card-date" style="color: var(--muted); font-size: 12px;">Jul 2019 &ndash; May 2022</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="grid-3" style="margin-bottom: 16px;">
+            <div class="cert-card">
+              <i class="fab fa-linkedin cert-card-i"></i>
+              <div class="cert-title">Admin Professional Foundations</div>
+              <div class="cert-org">LinkedIn</div>
+              <div class="cert-date">Sep 2024</div>
+            </div>
+            <div class="cert-card">
+              <i class="fas fa-star cert-card-i"></i>
+              <div class="cert-title">Microsoft Office Specialist</div>
+              <div class="cert-org">Kursus Digital</div>
+              <div class="cert-date">&mdash;</div>
+            </div>
+            <div class="cert-card">
+              <i class="fas fa-chart-line cert-card-i"></i>
+              <div class="cert-title">Finance Essentials</div>
+              <div class="cert-org">NASBA</div>
+              <div class="cert-date">Sep 2024</div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="cert-card">
+              <i class="fab fa-google cert-card-i"></i>
+              <div class="cert-title">Google Analytics</div>
+              <div class="cert-org">Google</div>
+              <div class="cert-date">Oct 2024</div>
+            </div>
+            <div class="cert-card">
+              <i class="fas fa-brain cert-card-i"></i>
+              <div class="cert-title">Artificial Intelligence</div>
+              <div class="cert-org">MySkill</div>
+              <div class="cert-date">Jul 2026</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="fade-in">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="grid-3">
+        <div class="contact-method">
+          <i class="fas fa-phone"></i>
+          <h4>Phone</h4>
+          <p>0856-6932-3610</p>
+        </div>
+        <div class="contact-method">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+          <p>Anitatiara25@gmail.com</p>
+        </div>
+        <div class="contact-method">
+          <i class="fab fa-linkedin"></i>
+          <h4>LinkedIn</h4>
+          <p>linkedin.com/in/anita-tiara-sani</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Anita Tiara Sani &mdash; Administrative Staff</p>
+    <p style="margin-top: 8px;">Open to administrative roles in manufacturing, logistics, or office management.</p>
+  </footer>
+
+  <script>
+    (function() {
+      // Theme toggle
+      const toggle = document.getElementById('themeToggle');
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark') document.body.classList.add('dark');
+      const icon = toggle.querySelector('i');
+      if (document.body.classList.contains('dark')) icon.classList.replace('fa-moon', 'fa-sun');
+
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        icon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+      });
+
+      // Fade in on scroll
+      const els = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
